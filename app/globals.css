@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #020817;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* react-day-picker v8 dark theme */
+.rdp {
+  --rdp-cell-size: 36px;
+  --rdp-accent-color: #7c3aed;
+  --rdp-background-color: rgba(124, 58, 237, 0.15);
+  --rdp-accent-color-dark: #7c3aed;
+  --rdp-background-color-dark: rgba(124, 58, 237, 0.15);
+  --rdp-outline: 2px solid transparent;
+  --rdp-outline-selected: 2px solid #7c3aed;
+  color: #f8fafc;
+  margin: 0;
+  padding: 12px;
+}
+
+.rdp-caption {
+  margin-bottom: 8px;
+}
+
+.rdp-caption_label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.rdp-nav_button {
+  color: #94a3b8 !important;
+  background: transparent !important;
+  border: none !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.15s !important;
+}
+
+.rdp-nav_button:hover:not(:disabled) {
+  background: rgba(124, 58, 237, 0.2) !important;
+  color: #e2e8f0 !important;
+}
+
+.rdp-head_cell {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 6px;
+}
+
+.rdp-cell {
+  width: 36px;
+  height: 36px;
+}
+
+.rdp-day {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 8px !important;
+  color: #cbd5e1 !important;
+  font-size: 0.85rem;
+  transition: all 0.15s ease !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.rdp-day:hover:not(.rdp-day_selected):not(.rdp-day_disabled):not(.rdp-day_outside) {
+  background: rgba(124, 58, 237, 0.2) !important;
+  color: #e2e8f0 !important;
+}
+
+.rdp-day_selected,
+.rdp-day_selected:focus,
+.rdp-day_selected:hover {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.rdp-day_today:not(.rdp-day_selected) {
+  background: rgba(148, 163, 184, 0.08) !important;
+  font-weight: 700;
+  color: #a78bfa !important;
+}
+
+.rdp-day_outside {
+  color: #334155 !important;
+  opacity: 0.4;
+}
+
+.rdp-day_disabled {
+  opacity: 0.25 !important;
+  cursor: not-allowed;
 }
