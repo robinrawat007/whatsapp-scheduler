@@ -33,7 +33,7 @@ export function HeroHeader() {
       <motion.div
         className="absolute left-1/2 top-8 -translate-x-1/2 w-[500px] h-[250px] rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(37, 211, 102, 0.1) 0%, rgba(124, 58, 237, 0.06) 40%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(37, 211, 102, 0.1) 0%, transparent 70%)',
           filter: 'blur(50px)',
         }}
         animate={{ scale: [1, 1.25, 1], opacity: [0.5, 0.85, 0.5] }}
@@ -57,7 +57,7 @@ export function HeroHeader() {
           <motion.div
             className="relative p-4 rounded-2xl"
             style={{
-              background: 'linear-gradient(135deg, rgba(37, 211, 102, 0.2), rgba(124, 58, 237, 0.15))',
+              background: 'linear-gradient(135deg, rgba(37, 211, 102, 0.2), rgba(18, 140, 126, 0.15))',
               border: '1px solid rgba(37, 211, 102, 0.35)',
               boxShadow: '0 0 30px rgba(37, 211, 102, 0.12), inset 0 0 20px rgba(37, 211, 102, 0.05)',
             }}
@@ -111,7 +111,7 @@ export function HeroHeader() {
         <p className="text-slate-400 text-lg font-medium tracking-wide">
           Schedule & automate your WhatsApp messages
         </p>
-        <Zap className="w-4 h-4 text-violet-400/50" />
+        <Zap className="w-4 h-4 text-emerald-400/50" />
       </motion.div>
 
       {/* Decorative separator */}
@@ -121,7 +121,7 @@ export function HeroHeader() {
         transition={{ delay: 1.1, duration: 0.8, ease: EASE }}
         className="mt-8 mx-auto h-px max-w-sm"
         style={{
-          background: 'linear-gradient(90deg, transparent, rgba(37, 211, 102, 0.3), rgba(124, 58, 237, 0.4), rgba(168, 85, 247, 0.3), transparent)',
+          background: 'linear-gradient(90deg, transparent, rgba(37, 211, 102, 0.4), rgba(18, 140, 126, 0.3), transparent)',
         }}
       />
     </motion.header>

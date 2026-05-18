@@ -130,7 +130,7 @@ export function ScheduleModal({ open, onClose, onSuccess }: ScheduleModalProps) 
         particleCount: 150,
         spread: 100,
         origin: { y: 0.6 },
-        colors: ['#25D366', '#7c3aed', '#a855f7', '#f0abfc', '#c4b5fd', '#ffffff', '#e879f9'],
+        colors: ['#25D366', '#128C7E', '#86efac', '#34d399', '#6ee7b7', '#ffffff'],
         scalar: 1.2,
         gravity: 0.8,
       });
@@ -190,7 +190,7 @@ export function ScheduleModal({ open, onClose, onSuccess }: ScheduleModalProps) 
             <div
               className="h-[2px] w-full flex-shrink-0"
               style={{
-                background: 'linear-gradient(90deg, transparent, #25D366, #7c3aed, #a855f7, transparent)',
+                background: 'linear-gradient(90deg, transparent, #25D366, #128C7E, #075E54, transparent)',
               }}
             />
 
@@ -371,7 +371,7 @@ export function ScheduleModal({ open, onClose, onSuccess }: ScheduleModalProps) 
                       <motion.div
                         className="h-full rounded-full"
                         style={{
-                          background: charPercent > 90 ? '#f59e0b' : charPercent > 75 ? '#a855f7' : '#25D366',
+                          background: charPercent > 90 ? '#f59e0b' : '#25D366',
                         }}
                         animate={{ width: `${charPercent}%` }}
                         transition={{ duration: 0.3 }}
@@ -522,7 +522,7 @@ export function ScheduleModal({ open, onClose, onSuccess }: ScheduleModalProps) 
                       transition={{ duration: 0.3, ease: EASE }}
                       className="flex items-center gap-2.5 text-xs px-4 py-3 rounded-xl"
                       style={{
-                        background: 'linear-gradient(135deg, rgba(37, 211, 102, 0.08), rgba(124, 58, 237, 0.06))',
+                        background: 'linear-gradient(135deg, rgba(37, 211, 102, 0.08), rgba(18, 140, 126, 0.05))',
                         border: '1px solid rgba(37, 211, 102, 0.15)',
                         color: '#86efac',
                         boxShadow: '0 0 20px rgba(37, 211, 102, 0.04)',

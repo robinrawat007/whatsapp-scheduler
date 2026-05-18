@@ -18,17 +18,17 @@ const statItems = [
     key: 'total' as const,
     label: 'Total Scheduled',
     icon: Send,
-    accent: '#7c3aed',
-    accentRgb: '124, 58, 237',
-    gradient: 'linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(168, 85, 247, 0.08))',
+    accent: '#25D366',
+    accentRgb: '37, 211, 102',
+    gradient: 'linear-gradient(135deg, rgba(37, 211, 102, 0.12), rgba(18, 140, 126, 0.06))',
   },
   {
     key: 'sent' as const,
     label: 'Successfully Sent',
     icon: CheckCircle,
-    accent: '#25D366',
-    accentRgb: '37, 211, 102',
-    gradient: 'linear-gradient(135deg, rgba(37, 211, 102, 0.15), rgba(16, 185, 129, 0.08))',
+    accent: '#34d399',
+    accentRgb: '52, 211, 153',
+    gradient: 'linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(16, 185, 129, 0.06))',
   },
   {
     key: 'failed' as const,
@@ -36,7 +36,7 @@ const statItems = [
     icon: XCircle,
     accent: '#f87171',
     accentRgb: '248, 113, 113',
-    gradient: 'linear-gradient(135deg, rgba(248, 113, 113, 0.15), rgba(239, 68, 68, 0.08))',
+    gradient: 'linear-gradient(135deg, rgba(248, 113, 113, 0.12), rgba(239, 68, 68, 0.06))',
   },
   {
     key: 'pending' as const,
@@ -44,7 +44,7 @@ const statItems = [
     icon: Clock,
     accent: '#fbbf24',
     accentRgb: '251, 191, 36',
-    gradient: 'linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.08))',
+    gradient: 'linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(245, 158, 11, 0.06))',
   },
 ];
 
@@ -87,10 +87,10 @@ export function StatsBar({ total, sent, failed, pending }: StatsBarProps) {
             <motion.div
               className="absolute top-0 right-0 w-32 h-32 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"
               style={{
-                background: `radial-gradient(circle, rgba(${item.accentRgb}, 0.12) 0%, transparent 70%)`,
+                background: `radial-gradient(circle, rgba(${item.accentRgb}, 0.1) 0%, transparent 70%)`,
                 filter: 'blur(20px)',
               }}
-              animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.9, 0.5] }}
+              animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.8, 0.4] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: index * 0.5 }}
             />
 
@@ -118,8 +118,8 @@ export function StatsBar({ total, sent, failed, pending }: StatsBarProps) {
                 className="flex-shrink-0 p-3 rounded-xl"
                 style={{
                   background: item.gradient,
-                  border: `1px solid rgba(${item.accentRgb}, 0.2)`,
-                  boxShadow: `0 0 20px rgba(${item.accentRgb}, 0.08)`,
+                  border: `1px solid rgba(${item.accentRgb}, 0.18)`,
+                  boxShadow: `0 0 16px rgba(${item.accentRgb}, 0.06)`,
                 }}
                 whileHover={{ rotate: 10, scale: 1.1 }}
                 transition={{ type: 'spring', stiffness: 300 }}
@@ -132,7 +132,7 @@ export function StatsBar({ total, sent, failed, pending }: StatsBarProps) {
             <motion.div
               className="absolute bottom-0 left-4 right-4 h-px"
               style={{
-                background: `linear-gradient(90deg, transparent, rgba(${item.accentRgb}, 0.3), transparent)`,
+                background: `linear-gradient(90deg, transparent, rgba(${item.accentRgb}, 0.25), transparent)`,
               }}
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}

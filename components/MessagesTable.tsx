@@ -63,7 +63,7 @@ export function MessagesTable({ messages, loading, refreshing }: MessagesTablePr
               animate={{ rotate: [0, 360] }}
               transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
             >
-              <Zap className="w-4 h-4 text-violet-400/50" />
+              <Zap className="w-4 h-4 text-emerald-400/50" />
             </motion.div>
           </div>
           <p className="text-slate-500 text-sm mt-1">
@@ -77,7 +77,7 @@ export function MessagesTable({ messages, loading, refreshing }: MessagesTablePr
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
-                className="flex items-center gap-1.5 text-violet-400 text-xs font-medium"
+                className="flex items-center gap-1.5 text-emerald-400 text-xs font-medium"
               >
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                 <span>Syncing</span>
@@ -87,8 +87,8 @@ export function MessagesTable({ messages, loading, refreshing }: MessagesTablePr
           <span
             className="text-xs px-3 py-1.5 rounded-full text-slate-400 font-medium"
             style={{
-              background: 'rgba(124, 58, 237, 0.06)',
-              border: '1px solid rgba(124, 58, 237, 0.12)',
+              background: 'rgba(37, 211, 102, 0.06)',
+              border: '1px solid rgba(37, 211, 102, 0.12)',
             }}
           >
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400/80 mr-1.5 animate-pulse" />
@@ -108,7 +108,7 @@ export function MessagesTable({ messages, loading, refreshing }: MessagesTablePr
             gridTemplateColumns: '1.4fr 3fr 1.8fr 1fr 1.6fr',
             gap: '1rem',
             borderBottom: '1px solid rgba(148, 163, 184, 0.06)',
-            background: 'rgba(124, 58, 237, 0.02)',
+            background: 'rgba(37, 211, 102, 0.015)',
           }}
         >
           <span>Phone</span>
@@ -141,14 +141,14 @@ export function MessagesTable({ messages, loading, refreshing }: MessagesTablePr
                   borderTop: i === 0 ? 'none' : '1px solid rgba(148, 163, 184, 0.05)',
                 }}
                 whileHover={{
-                  backgroundColor: 'rgba(124, 58, 237, 0.03)',
+                  backgroundColor: 'rgba(37, 211, 102, 0.02)',
                   transition: { duration: 0.2 },
                 }}
               >
                 {/* Hover accent line */}
                 <motion.div
                   className="absolute left-0 top-0 bottom-0 w-[2px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: 'linear-gradient(to bottom, #25D366, #7c3aed)' }}
+                  style={{ background: 'linear-gradient(to bottom, #25D366, #128C7E)' }}
                 />
 
                 {/* Mobile: stacked layout */}

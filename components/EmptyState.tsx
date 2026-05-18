@@ -17,7 +17,7 @@ export function EmptyState() {
       <motion.div
         className="absolute w-[300px] h-[300px] rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(37, 211, 102, 0.06) 0%, rgba(124, 58, 237, 0.04) 50%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(37, 211, 102, 0.06) 0%, transparent 70%)',
           filter: 'blur(40px)',
         }}
         animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.8, 0.5] }}
@@ -27,16 +27,16 @@ export function EmptyState() {
       <div className="relative mb-8">
         <motion.div
           className="absolute inset-0 rounded-3xl"
-          style={{ background: 'linear-gradient(135deg, #25D366, #7c3aed)', filter: 'blur(28px)' }}
-          animate={{ opacity: [0.06, 0.12, 0.06] }}
+          style={{ background: '#25D366', filter: 'blur(28px)' }}
+          animate={{ opacity: [0.04, 0.1, 0.04] }}
           transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
           className="relative p-8 rounded-3xl"
           style={{
             background: 'rgba(15, 23, 42, 0.7)',
-            border: '1px solid rgba(37, 211, 102, 0.12)',
-            boxShadow: '0 0 40px rgba(37, 211, 102, 0.04)',
+            border: '1px solid rgba(37, 211, 102, 0.1)',
+            boxShadow: '0 0 40px rgba(37, 211, 102, 0.03)',
           }}
           whileHover={{ scale: 1.05 }}
           transition={{ type: 'spring', stiffness: 300 }}
@@ -69,7 +69,7 @@ export function EmptyState() {
           <p className="text-slate-500 text-sm max-w-xs leading-relaxed">
             Schedule your first WhatsApp message using the button below
           </p>
-          <Sparkles className="w-3.5 h-3.5 text-violet-400/50" />
+          <Sparkles className="w-3.5 h-3.5 text-emerald-400/50" />
         </div>
       </motion.div>
     </motion.div>

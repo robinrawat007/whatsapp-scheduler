@@ -2,15 +2,13 @@
 
 :root {
   color-scheme: dark;
-  --accent: 262 83% 58%;
-  --accent-rgb: 124, 58, 237;
-  --whatsapp: 142 70% 49%;
+  --whatsapp: #25D366;
+  --whatsapp-dark: #128C7E;
+  --whatsapp-darker: #075E54;
+  --whatsapp-light: #86efac;
   --whatsapp-rgb: 37, 211, 102;
-  --glow-primary: rgba(124, 58, 237, 0.35);
-  --glow-secondary: rgba(37, 211, 102, 0.25);
   --surface: rgba(15, 23, 42, 0.55);
   --surface-border: rgba(148, 163, 184, 0.08);
-  --surface-hover: rgba(148, 163, 184, 0.04);
 }
 
 /* ── Base ───────────────────────────────────────── */
@@ -33,7 +31,6 @@ body {
 ::-webkit-scrollbar-thumb {
   background: rgba(37, 211, 102, 0.25);
   border-radius: 99px;
-  transition: background 0.3s;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(37, 211, 102, 0.45);
@@ -51,33 +48,15 @@ body {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(37, 211, 102, 0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(124, 58, 237, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse 70% 50% at 50% 80%, rgba(168, 85, 247, 0.04) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 60% at 70% 60%, rgba(37, 211, 102, 0.03) 0%, transparent 50%);
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(37, 211, 102, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(18, 140, 126, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 50% 80%, rgba(7, 94, 84, 0.04) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 70% 60%, rgba(134, 239, 172, 0.02) 0%, transparent 50%);
   animation: meshShift 25s ease-in-out infinite;
   background-size: 200% 200%;
 }
 
-/* ── Floating particles (CSS-based backup) ──────── */
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
-  25% { transform: translate(30px, -50px) scale(1.1); opacity: 0.7; }
-  50% { transform: translate(-20px, -100px) scale(0.9); opacity: 0.5; }
-  75% { transform: translate(50px, -60px) scale(1.05); opacity: 0.6; }
-}
-
-@keyframes float-reverse {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.3; }
-  33% { transform: translate(-40px, 30px) rotate(120deg); opacity: 0.6; }
-  66% { transform: translate(20px, -40px) rotate(240deg); opacity: 0.4; }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.2); }
-}
-
+/* ── Keyframes ──────────────────────────────────── */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -100,7 +79,7 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(37, 211, 102, 0.12), transparent 40%, rgba(124, 58, 237, 0.1) 70%, transparent);
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.1), transparent 40%, rgba(18, 140, 126, 0.08) 70%, transparent);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -108,8 +87,8 @@ body {
   pointer-events: none;
 }
 .glass-card:hover {
-  border-color: rgba(37, 211, 102, 0.15);
-  box-shadow: 0 0 50px rgba(37, 211, 102, 0.04), 0 0 30px rgba(124, 58, 237, 0.04), 0 8px 32px rgba(0, 0, 0, 0.3);
+  border-color: rgba(37, 211, 102, 0.12);
+  box-shadow: 0 0 40px rgba(37, 211, 102, 0.04), 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 /* ── Animated border gradient ───────────────────── */
@@ -133,7 +112,7 @@ body {
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from var(--angle), transparent 20%, rgba(37, 211, 102, 0.4), rgba(124, 58, 237, 0.4), transparent 50%);
+  background: conic-gradient(from var(--angle), transparent 20%, rgba(37, 211, 102, 0.35), rgba(18, 140, 126, 0.3), transparent 50%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -154,32 +133,25 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #25D366 0%, #86efac 20%, #a78bfa 40%, #c084fc 60%, #e879f9 80%, #25D366 100%);
+  background: linear-gradient(135deg, #25D366 0%, #86efac 25%, #34d399 50%, #6ee7b7 75%, #25D366 100%);
   background-size: 300% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradientShift 8s ease infinite;
-}
-
-.gradient-text-static {
-  background: linear-gradient(135deg, #25D366 0%, #86efac 30%, #a78bfa 60%, #c084fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  animation: gradientShift 6s ease infinite;
 }
 
 /* ── Glow button ────────────────────────────────── */
 .glow-button {
-  position: relative;
   isolation: isolate;
   overflow: hidden;
+  background: linear-gradient(135deg, #25D366, #128C7E);
 }
 .glow-button::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #25D366, #128C7E, #7c3aed, #25D366);
+  background: linear-gradient(135deg, #25D366, #22c55e, #128C7E, #25D366);
   background-size: 300% 100%;
   animation: shimmer 4s linear infinite;
   z-index: -1;
@@ -190,7 +162,7 @@ body {
   position: absolute;
   inset: -2px;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(37, 211, 102, 0.4), rgba(124, 58, 237, 0.4));
+  background: rgba(37, 211, 102, 0.35);
   filter: blur(16px);
   z-index: -2;
   opacity: 0.4;
@@ -294,7 +266,7 @@ body {
   background: linear-gradient(135deg, #25D366, #128C7E) !important;
   color: #ffffff !important;
   font-weight: 700;
-  box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+  box-shadow: 0 0 16px rgba(37, 211, 102, 0.3);
 }
 
 .rdp-day_today:not(.rdp-day_selected) {
@@ -325,11 +297,6 @@ body {
 }
 
 /* ── Skeleton shimmer ───────────────────────────── */
-@keyframes skeletonShimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
@@ -338,7 +305,7 @@ body {
     rgba(30, 41, 59, 0.4) 75%
   );
   background-size: 200% 100%;
-  animation: skeletonShimmer 1.8s ease-in-out infinite;
+  animation: shimmer 1.8s ease-in-out infinite;
 }
 
 /* ── Vignette effect ────────────────────────────── */

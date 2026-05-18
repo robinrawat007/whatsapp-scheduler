@@ -1,79 +1,53 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useMemo } from 'react';
+import { useState, useEffect } from 'react';
 
-const PARTICLE_COUNT = 22;
+const PARTICLE_COUNT = 18;
+
+interface Particle {
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+  duration: number;
+  delay: number;
+  opacity: number;
+  color: string;
+}
+
+function generateParticles(): Particle[] {
+  return Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+    id: i,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    size: Math.random() * 3.5 + 1.5,
+    duration: Math.random() * 15 + 20,
+    delay: Math.random() * 8,
+    opacity: Math.random() * 0.25 + 0.05,
+    color:
+      i % 3 === 0
+        ? 'rgba(37, 211, 102, VAR)'     // WhatsApp green
+        : i % 3 === 1
+        ? 'rgba(18, 140, 126, VAR)'     // WhatsApp teal
+        : 'rgba(134, 239, 172, VAR)',    // Light green
+  }));
+}
 
 export function FloatingParticles() {
-  const particles = useMemo(
-    () =>
-      Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 4 + 1.5,
-        duration: Math.random() * 15 + 18,
-        delay: Math.random() * 8,
-        opacity: Math.random() * 0.3 + 0.05,
-        color:
-          i % 4 === 0
-            ? 'rgba(37, 211, 102, VAR)'   // WhatsApp green
-            : i % 4 === 1
-            ? 'rgba(124, 58, 237, VAR)'     // Violet
-            : i % 4 === 2
-            ? 'rgba(168, 85, 247, VAR)'     // Purple
-            : 'rgba(236, 72, 153, VAR)',     // Pink
-      })),
-    []
-  );
+  const [particles, setParticles] = useState<Particle[]>([]);
+  const [mounted, setMounted] = useState(false);
 
-  // Grid lines for cyberpunk effect
-  const gridLines = useMemo(
-    () => Array.from({ length: 12 }, (_, i) => ({ id: i, pos: (i + 1) * 8.33 })),
-    []
-  );
+  // Only generate random values on the client to avoid hydration mismatch
+  useEffect(() => {
+    setParticles(generateParticles());
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-
-      {/* Animated grid lines */}
-      <div className="absolute inset-0 opacity-[0.025]">
-        {gridLines.map((line) => (
-          <motion.div
-            key={`v-${line.id}`}
-            className="absolute top-0 bottom-0 w-px"
-            style={{
-              left: `${line.pos}%`,
-              background: 'linear-gradient(to bottom, transparent, rgba(124, 58, 237, 0.5), transparent)',
-            }}
-            animate={{ opacity: [0.3, 0.8, 0.3] }}
-            transition={{
-              duration: 4 + line.id * 0.5,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: line.id * 0.3,
-            }}
-          />
-        ))}
-        {gridLines.map((line) => (
-          <motion.div
-            key={`h-${line.id}`}
-            className="absolute left-0 right-0 h-px"
-            style={{
-              top: `${line.pos}%`,
-              background: 'linear-gradient(to right, transparent, rgba(124, 58, 237, 0.5), transparent)',
-            }}
-            animate={{ opacity: [0.3, 0.8, 0.3] }}
-            transition={{
-              duration: 5 + line.id * 0.4,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: line.id * 0.2,
-            }}
-          />
-        ))}
-      </div>
 
       {/* Floating particles */}
       {particles.map((p) => (
@@ -86,13 +60,13 @@ export function FloatingParticles() {
             width: p.size,
             height: p.size,
             background: p.color.replace('VAR', String(p.opacity)),
-            boxShadow: `0 0 ${p.size * 5}px ${p.color.replace('VAR', String(p.opacity * 0.7))}`,
+            boxShadow: `0 0 ${p.size * 5}px ${p.color.replace('VAR', String(p.opacity * 0.6))}`,
           }}
           animate={{
-            y: [0, -80, -30, -120, 0],
-            x: [0, 30, -20, 40, 0],
-            opacity: [p.opacity, p.opacity * 2.5, p.opacity * 0.8, p.opacity * 1.8, p.opacity],
-            scale: [1, 1.4, 0.7, 1.2, 1],
+            y: [0, -60, -20, -90, 0],
+            x: [0, 25, -15, 30, 0],
+            opacity: [p.opacity, p.opacity * 2, p.opacity * 0.7, p.opacity * 1.5, p.opacity],
+            scale: [1, 1.3, 0.8, 1.1, 1],
           }}
           transition={{
             duration: p.duration,
@@ -103,31 +77,31 @@ export function FloatingParticles() {
         />
       ))}
 
-      {/* Aurora bands */}
+      {/* Aurora band - top */}
       <motion.div
-        className="absolute w-full h-[400px] top-0"
+        className="absolute w-full h-[350px] top-0"
         style={{
-          background: 'linear-gradient(180deg, rgba(37, 211, 102, 0.03) 0%, transparent 100%)',
+          background: 'linear-gradient(180deg, rgba(37, 211, 102, 0.04) 0%, transparent 100%)',
           filter: 'blur(80px)',
         }}
         animate={{
-          opacity: [0.3, 0.7, 0.3],
-          scaleX: [1, 1.1, 1],
-          y: [0, 20, 0],
+          opacity: [0.3, 0.6, 0.3],
+          y: [0, 15, 0],
         }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
       />
+
+      {/* Aurora band - bottom */}
       <motion.div
-        className="absolute w-full h-[300px] bottom-0"
+        className="absolute w-full h-[250px] bottom-0"
         style={{
-          background: 'linear-gradient(0deg, rgba(124, 58, 237, 0.04) 0%, transparent 100%)',
+          background: 'linear-gradient(0deg, rgba(18, 140, 126, 0.04) 0%, transparent 100%)',
           filter: 'blur(60px)',
         }}
         animate={{
-          opacity: [0.4, 0.7, 0.4],
-          scaleX: [1.1, 1, 1.1],
+          opacity: [0.3, 0.5, 0.3],
         }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
+        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut', delay: 4 }}
       />
 
       {/* Large ambient orbs */}
@@ -140,82 +114,61 @@ export function FloatingParticles() {
           filter: 'blur(60px)',
         }}
         animate={{
-          x: [0, 80, -40, 60, 0],
-          y: [0, -60, 30, -80, 0],
-          scale: [1, 1.15, 0.95, 1.1, 1],
+          x: [0, 60, -30, 50, 0],
+          y: [0, -50, 20, -60, 0],
+          scale: [1, 1.1, 0.95, 1.08, 1],
         }}
         transition={{ duration: 30, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.div
-        className="absolute w-[450px] h-[450px] rounded-full"
+        className="absolute w-[400px] h-[400px] rounded-full"
         style={{
           right: '5%',
           bottom: '15%',
-          background: 'radial-gradient(circle, rgba(124, 58, 237, 0.05) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(18, 140, 126, 0.04) 0%, transparent 70%)',
           filter: 'blur(50px)',
         }}
         animate={{
-          x: [0, -60, 40, -30, 0],
-          y: [0, 50, -30, 60, 0],
-          scale: [1, 0.9, 1.1, 0.95, 1],
+          x: [0, -50, 30, -25, 0],
+          y: [0, 40, -25, 50, 0],
+          scale: [1, 0.92, 1.08, 0.96, 1],
         }}
         transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut', delay: 5 }}
       />
       <motion.div
-        className="absolute w-[350px] h-[350px] rounded-full"
+        className="absolute w-[300px] h-[300px] rounded-full"
         style={{
           right: '30%',
           top: '5%',
-          background: 'radial-gradient(circle, rgba(168, 85, 247, 0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(134, 239, 172, 0.03) 0%, transparent 70%)',
           filter: 'blur(45px)',
         }}
         animate={{
-          x: [0, 50, -30, 70, 0],
-          y: [0, 40, -60, 20, 0],
+          x: [0, 40, -20, 50, 0],
+          y: [0, 30, -40, 15, 0],
         }}
         transition={{ duration: 35, repeat: Infinity, ease: 'easeInOut', delay: 10 }}
       />
 
-      {/* Shooting star / streak effect */}
+      {/* Shooting star streak */}
       <motion.div
-        className="absolute h-px w-32"
+        className="absolute h-px w-28"
         style={{
-          background: 'linear-gradient(90deg, transparent, rgba(37, 211, 102, 0.6), transparent)',
-          top: '15%',
+          background: 'linear-gradient(90deg, transparent, rgba(37, 211, 102, 0.5), transparent)',
+          top: '18%',
           left: '-10%',
           filter: 'blur(1px)',
         }}
         animate={{
           x: ['0vw', '120vw'],
-          y: [0, 80],
+          y: [0, 60],
           opacity: [0, 1, 1, 0],
         }}
         transition={{
           duration: 3,
           repeat: Infinity,
-          repeatDelay: 8,
+          repeatDelay: 10,
           ease: 'easeIn',
-        }}
-      />
-      <motion.div
-        className="absolute h-px w-24"
-        style={{
-          background: 'linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.5), transparent)',
-          top: '45%',
-          left: '-5%',
-          filter: 'blur(1px)',
-        }}
-        animate={{
-          x: ['0vw', '110vw'],
-          y: [0, 50],
-          opacity: [0, 1, 1, 0],
-        }}
-        transition={{
-          duration: 2.5,
-          repeat: Infinity,
-          repeatDelay: 12,
-          ease: 'easeIn',
-          delay: 5,
         }}
       />
     </div>
