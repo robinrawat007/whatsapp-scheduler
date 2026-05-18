@@ -1,37 +1,54 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import type { MessageStatus } from '@/lib/types';
 
 const config: Record<
   MessageStatus,
-  { label: string; dot: string; badge: string; pulse: boolean }
+  { label: string; color: string; rgb: string; pulse: boolean }
 > = {
   pending: {
     label: 'Pending',
-    dot: 'bg-amber-400',
-    badge: 'bg-amber-400/10 text-amber-400 border-amber-400/25',
+    color: '#fbbf24',
+    rgb: '251, 191, 36',
     pulse: true,
   },
   sent: {
     label: 'Sent',
-    dot: 'bg-emerald-400',
-    badge: 'bg-emerald-400/10 text-emerald-400 border-emerald-400/25',
+    color: '#34d399',
+    rgb: '52, 211, 153',
     pulse: false,
   },
   failed: {
     label: 'Failed',
-    dot: 'bg-red-400',
-    badge: 'bg-red-400/10 text-red-400 border-red-400/25',
+    color: '#f87171',
+    rgb: '248, 113, 113',
     pulse: false,
   },
 };
 
 export function StatusBadge({ status }: { status: MessageStatus }) {
-  const { label, dot, badge, pulse } = config[status];
+  const { label, color, rgb, pulse } = config[status];
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${badge}`}
+    <motion.span
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold"
+      style={{
+        background: `rgba(${rgb}, 0.08)`,
+        color: color,
+        border: `1px solid rgba(${rgb}, 0.2)`,
+        boxShadow: `0 0 12px rgba(${rgb}, 0.06)`,
+      }}
     >
-      <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${dot} ${pulse ? 'animate-pulse' : ''}`} />
+      <span
+        className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${pulse ? 'status-dot-pulse' : ''}`}
+        style={{
+          background: color,
+          boxShadow: `0 0 6px ${color}`,
+        }}
+      />
       {label}
-    </span>
+    </motion.span>
   );
 }

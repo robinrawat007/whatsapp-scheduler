@@ -1,21 +1,17 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { Toaster } from 'sonner';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const inter = Inter({
+  variable: '--font-inter',
   subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'WA Scheduler — WhatsApp Message Scheduler',
-  description: 'Schedule and automate WhatsApp messages with ease',
+  title: 'WhatsApp Scheduler — Automate Your Messages',
+  description: 'Schedule and automate WhatsApp messages with a premium experience',
 };
 
 export default function RootLayout({
@@ -26,9 +22,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-slate-950">
+      <body className="min-h-full noise-overlay" style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>
+        {/* Animated mesh gradient background */}
+        <div className="mesh-bg" aria-hidden="true" />
         {children}
         <Toaster
           position="top-right"
@@ -36,10 +34,13 @@ export default function RootLayout({
           richColors
           toastOptions={{
             style: {
-              background: '#0f172a',
-              border: '1px solid rgba(148, 163, 184, 0.12)',
+              background: 'rgba(15, 23, 42, 0.9)',
+              border: '1px solid rgba(124, 58, 237, 0.2)',
               color: '#f8fafc',
-              fontFamily: 'var(--font-geist-sans)',
+              fontFamily: 'var(--font-inter)',
+              backdropFilter: 'blur(20px)',
+              borderRadius: '16px',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
             },
           }}
         />
